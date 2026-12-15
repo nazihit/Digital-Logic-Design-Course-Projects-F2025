@@ -4,6 +4,8 @@
 
 The first exercises vary latch timing and reset behavior. The [latch-based register](Q6/) and [flip-flop version](Q8/) make it possible to see what happens when feedback is active during a clock level. [Q10](Q10/) compares a primitive implementation with one using procedural logic.
 
+[Assignment](Assignment.pdf) · [Report](Report.pdf)
+
 **Skills practiced**  
 Sequential logic · Reset timing · Shift registers · Waveform analysis
 

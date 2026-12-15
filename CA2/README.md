@@ -4,6 +4,8 @@
 
 A 2-to-1 multiplexer is built from NAND gates and then extended with output-enable behavior. The exercises compare gate networks, a three-state implementation and delayed continuous assignments.
 
+[Assignment](Assignment.pdf) · [Report](Report.pdf)
+
 **Skills practiced**  
 NAND synthesis · Tri-state logic · Continuous assignments · Delay modeling
 

@@ -4,6 +4,8 @@
 
 The [behavioral ALU](Q1/Behavior_ALU_verilog.sv) selects operations with a three-bit opcode. The [structural version](Q2/Structural_ALU_verilog.sv) builds the datapath from smaller components. Operations include addition with carry, increment, signed maximum and bitwise logic. Each version exposes negative and zero flags.
 
+[Assignment](Assignment.pdf) · [Report](Report.pdf)
+
 **Skills practiced**  
 SystemVerilog · Arithmetic datapaths · Status flags · Synthesis
 

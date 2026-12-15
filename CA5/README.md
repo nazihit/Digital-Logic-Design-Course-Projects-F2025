@@ -4,6 +4,8 @@
 
 The [Moore detector](Qa/moore10110.v) asserts its output in a dedicated sixth state. The [Mealy detector](Qb/mealy10110.v) uses five states and checks the incoming bit while in the last prefix state. The difference is visible around the final zero of a match.
 
+[Assignment](Assignment.pdf) · [Report](Report.pdf)
+
 **Skills practiced**  
 State encoding · Moore and Mealy machines · Cycle-level verification
 
