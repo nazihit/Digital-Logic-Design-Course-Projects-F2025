@@ -5,3 +5,7 @@
 *.mem -diff
 *.sh text eol=lf
 *.pl text eol=lf
+
+# Preserve the original tool exports and keep generated listings out of code diffs.
+CA3/Report/Schematics/* -text -diff linguist-generated
+CA5/Source/PostSynthesis/* -text -diff linguist-generated

@@ -1,32 +1,33 @@
 # Digital Logic Design
 
-**University of Tehran** · Fall 2025 (پاییز ۱۴۰۴)
+**University of Tehran** · Fall 2025 (پاییز ۱۴۰۴) · Verilog and SystemVerilog
 
-Five simulations move from transistor delays to state machines. The written work covers latches, flip-flops and the steps from a state diagram to a gate-level implementation.
+Five projects explore how circuit structure affects timing. The first two model transistor delays and three-state outputs. The next three compare implementations of an ALU, a shift register and a sequence detector.
 
 ## Computer assignments
 
-| Assignment | Focus | Materials |
+| Project | What to look for | Materials |
 | --- | --- | --- |
-| [CA1 · CMOS and NAND gates](CA1/) | Compare transistor networks with delayed NAND primitives and examine enable behavior. | [Assignment](CA1/Assignment.pdf) · [Report](CA1/Report.pdf) |
-| [CA2 · Multiplexers](CA2/) | Compare gated and three-state outputs in a 2-to-1 multiplexer. | [Assignment](CA2/Assignment.pdf) · [Report](CA2/Report.pdf) |
-| [CA3 · 16-bit ALU](CA3/) | Compare behavioral and structural implementations before and after synthesis. | [Assignment](CA3/Assignment.pdf) · [Report](CA3/Report.pdf) |
-| [CA4 · Storage elements](CA4/) | Trace how latch transparency and edge triggering affect the contents of a register. | [Assignment](CA4/Assignment.pdf) · [Report](CA4/Report.pdf) |
-| [CA5 · Sequence detectors](CA5/) | Compare when Moore and Mealy machines signal a match for 10110. | [Assignment](CA5/Assignment.pdf) · [Report](CA5/Report.pdf) |
+| [CA1 · CMOS NAND gates](CA1/) | Compare switch networks with gate primitives during a transition to high impedance. | [Source](CA1/Source/) · [Brief](CA1/Description/CA1-Assignment.pdf) · [Report](CA1/Report/CA1-Report.pdf) |
+| [CA2 · Multiplexers](CA2/) | See why one disabled output drives zero and another releases the bus. | [Source](CA2/Source/) · [Briefs](CA2/Description/) · [Report](CA2/Report/CA2-Report.pdf) |
+| [CA3 · 16-bit ALU](CA3/) | Compare behavioral and structural designs before and after synthesis. | [Source](CA3/Source/) · [Brief](CA3/Description/CA3-Assignment.pdf) · [Report](CA3/Report/CA3-Report.pdf) |
+| [CA4 · Storage elements](CA4/) | Trace a shift through a transparent latch and a falling-edge flip-flop. | [Source](CA4/Source/) · [Brief](CA4/Description/CA4-Assignment.pdf) · [Report](CA4/Report/CA4-Report.pdf) |
+| [CA5 · Sequence detectors](CA5/) | Find a pulse between clock edges in a Mealy detector for `10110`. | [Source](CA5/Source/) · [Brief](CA5/Description/CA5-Assignment.pdf) · [Report](CA5/Report/CA5-Report.pdf) |
+
+## Two comparisons to explore
+
+- **Hardware cost** · The [ALU netlists](CA3/Source/Q3/) contain 808 mapped cells for the behavioral version and 730 for the structural version. [CA3](CA3/) breaks down the counts by gate type.
+- **Timing** · At 1,241 ns in the [shared detector testbench](CA5/Source/Qc/TB.v), the Mealy output rises for 13 ns. The Moore output stays low throughout that pulse. [CA5](CA5/) explains which state and input cause it.
+
+## Running the simulations
+
+Each project guide includes a command to run from the repository root with Icarus Verilog. Compile one question at a time. Several directories reuse module names for different implementations.
+
+Many benches drive signals without printing a verdict. For waveform inspection in ModelSim or Questa, compile the listed files, load the top module named after `-s`, add the signals listed in the guide and run the simulation. The reports include the original diagrams and waveform captures.
 
 ## Written assignments
 
-| Assignment | Topics | Files |
+| Assignment | Topics | Materials |
 | --- | --- | --- |
-| [HW7 · Latches and flip-flops](HW7/) | Build an SR latch from cross-coupled NAND gates. Use timing diagrams to track how clock pulses and input transitions change the stored bit. | [Questions](HW7/Assignment.pdf) · [Solution](HW7/Solution.pdf) |
-| [HW9 · State machines](HW9/) | Design a Moore detector for 11001 and translate the states into gates and D flip-flops. Compare how the state and input determine the output. | [Questions](HW9/Assignment.pdf) · [Solution](HW9/Solution.pdf) |
-
-The written sets retain their original numbers. HW7 pairs with [storage elements](CA4/), and HW9 pairs with [sequence detectors](CA5/).
-
-## Where to start
-
-Feed the same bit stream to the [Moore](CA5/Qa/moore10110.v) and [Mealy](CA5/Qb/mealy10110.v) designs. Watch the output around the last zero in `10110` to see where the two machines differ.
-
-## Running the examples
-
-The commands use Icarus Verilog in SystemVerilog mode. Most benches generate stimulus for waveform inspection and can finish silently. In ModelSim or Questa, compile the same files, load the named top, add its signals to the Wave window and run to the end.
+| [HW7 · Latches and flip-flops](HW7/) | SR and JK storage elements, reset behavior and a modulo-16 counter. | [Questions](HW7/Assignment.pdf) · [Solution](HW7/Solution.pdf) |
+| [HW9 · State machines](HW9/) | A Moore detector for `11001` and a Mealy detector for `01010` with one-hot encoding. | [Questions](HW9/Assignment.pdf) · [Solution](HW9/Solution.pdf) |
